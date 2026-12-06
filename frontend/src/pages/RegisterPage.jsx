@@ -56,7 +56,7 @@ function RegisterPage() {
         email: formData.email,
         password: formData.password,
       });
-      navigate("/login");
+      navigate("/login", { state: { registrationSuccess: true } });
     } catch (err) {
       if (err.response?.status === 409) {
         setApiError("An account with this email already exists.");
