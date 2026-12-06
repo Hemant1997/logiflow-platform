@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import axiosInstance from "../api/axiosInstance";
 
 function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
@@ -146,6 +147,15 @@ function LoginPage() {
               className="bg-red-500/10 border border-red-500/40 text-red-300 text-sm px-3 py-2.5 rounded-lg mb-5"
             >
               {apiError}
+            </div>
+          )}
+
+          {location.state?.registrationSuccess && (
+            <div
+              role="status"
+              className="bg-[#35d0a6]/10 border border-[#35d0a6]/40 text-[#35d0a6] text-sm px-3 py-2.5 rounded-lg mb-5"
+            >
+              Registration successful! You can now sign in.
             </div>
           )}
 
